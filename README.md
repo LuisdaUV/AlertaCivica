@@ -57,3 +57,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## AlertaCívica: reportes y base de datos
+
+Esta aplicación usa SQLite. El archivo activo es `database/database.sqlite` (configuración `DB_CONNECTION=sqlite` en `.env`). Los reportes se almacenan en `alerts`; los metadatos de fotos y videos en `evidences`; los archivos físicos en `storage/app/public/evidences/`.
+
+Consulta [database/GUIA_ADMINISTRAR_BASE_DE_DATOS.md](database/GUIA_ADMINISTRAR_BASE_DE_DATOS.md) para abrir la base con DB Browser for SQLite, revisar reportes y solucionar requisitos de PHP.

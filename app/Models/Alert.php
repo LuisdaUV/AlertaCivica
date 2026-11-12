@@ -13,6 +13,7 @@ class Alert extends Model
         'category_id',
         'title',
         'description',
+        'address',
         'latitude',
         'longitude',
         'status'
