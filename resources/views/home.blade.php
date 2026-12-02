@@ -406,9 +406,12 @@
             }
         }
     </style>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/alertacivica-ui.css') }}">
 </head>
 
-<body>
+<body class="ac-landing">
 
     <header class="navbar">
         <a href="{{ route('home') }}" class="brand">
@@ -416,7 +419,7 @@
             <span>AlertaCívica</span>
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#beneficios">Beneficios</a>
             <a href="#funcionamiento">Cómo funciona</a>
@@ -442,44 +445,25 @@
         <section class="hero" id="inicio">
             <div class="hero-content">
                 <div>
-                    <span class="eyebrow">TECNOLOGÍA AL SERVICIO DE LA CIUDADANÍA</span>
-
-                    <h1>
-                        Tu ciudad merece estar
-                        <span>mejor.</span>
-                    </h1>
-
-                    <p>
-                        AlertaCívica conecta a los ciudadanos con la gestión
-                        de los problemas de los espacios públicos. Reporta
-                        situaciones, comparte evidencias y contribuye a
-                        construir una mejor comunidad.
-                    </p>
+                    <h1>Reporta lo que pasa <span>en tu comunidad</span></h1>
+                    <p>Ubica el incidente, adjunta fotos si las tienes y consulta el reporte desde tu cuenta.</p>
 
                     <div class="hero-actions">
-                        @auth
-                            <a href="{{ route('dashboard') }}" class="btn btn-primary">
-                                Ir a mi panel
-                            </a>
-                        @else
-                            <a href="{{ route('register') }}" class="btn btn-primary">
-                                Comenzar ahora
-                            </a>
-                            <a href="#funcionamiento" class="btn btn-outline">
-                                Conocer más
-                            </a>
-                        @endauth
+                        <a href="{{ route('solicitudes.create') }}" class="btn btn-primary">
+                            Crear un reporte <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#funcionamiento" class="btn btn-outline">Cómo funciona</a>
                     </div>
                 </div>
 
                 <div class="visual-card">
-                    <div class="visual-map">
+                    <div class="visual-map" aria-hidden="true">
                         <div class="map-pin"><span>!</span></div>
                     </div>
-
                     <div class="visual-caption">
-                        Tu comunidad, más conectada.
-                        <small>La participación ciudadana genera cambios.</small>
+                        <small>Ejemplo de reporte</small>
+                        <strong>Luminaria apagada en el parque</strong>
+                        <span class="ac-example-status">Pendiente</span>
                     </div>
                 </div>
             </div>
@@ -487,12 +471,7 @@
 
         <section class="section" id="beneficios">
             <div class="section-heading">
-                <span>ALERTACÍVICA</span>
-                <h2>Una ciudad mejor comienza contigo</h2>
-                <p>
-                    Una plataforma para facilitar la comunicación ciudadana
-                    sobre las condiciones de los espacios públicos.
-                </p>
+                <h2>¿Qué puedes hacer?</h2>
             </div>
 
             <div class="features">
@@ -518,8 +497,7 @@
                     <div class="feature-icon">🔎</div>
                     <h3>Consulta el seguimiento</h3>
                     <p>
-                        Conoce los avances de los reportes y sus cambios
-                        de estado conforme sean gestionados.
+                        Vuelve a consultar el estado, la ubicación y las evidencias de tus reportes.
                     </p>
                 </article>
             </div>
@@ -528,12 +506,7 @@
         <section class="steps-section" id="funcionamiento">
             <div class="section">
                 <div class="section-heading">
-                    <span>PARTICIPACIÓN CIUDADANA</span>
                     <h2>¿Cómo funciona?</h2>
-                    <p>
-                        El proceso está pensado para que reportar una
-                        situación sea sencillo y comprensible.
-                    </p>
                 </div>
 
                 <div class="steps">
@@ -559,8 +532,7 @@
                         <div class="step-number">3</div>
                         <h3>Consulta su estado</h3>
                         <p>
-                            Revisa el avance de tu reporte y mantente
-                            informado sobre su gestión.
+                            Abre el detalle en Mis solicitudes para consultar la información enviada.
                         </p>
                     </article>
                 </div>

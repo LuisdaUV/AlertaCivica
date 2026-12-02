@@ -4,7 +4,7 @@
             <a href="{{ route('home') }}" class="ac-nav-brand"><span class="ac-brand-mark">AC</span><span>Alerta<span>Cívica</span></span></a>
             <div class="hidden items-center gap-2 sm:flex">
                 <a href="{{ route('dashboard') }}" class="ac-nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}">Panel principal</a>
-                <a href="{{ route('solicitudes.index') }}" class="ac-nav-link {{ request()->routeIs('solicitudes.*') ? 'is-active' : '' }}">Mis solicitudes</a>
+                <a href="{{ route('solicitudes.index') }}" class="ac-nav-link {{ request()->routeIs('solicitudes.*') ? 'is-active' : '' }}">Mis reportes</a>
             </div>
         </div>
         <div class="hidden items-center gap-4 sm:flex">

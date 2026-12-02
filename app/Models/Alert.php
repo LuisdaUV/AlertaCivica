@@ -16,8 +16,14 @@ class Alert extends Model
         'address',
         'latitude',
         'longitude',
-        'status'
+        'status',
+        'is_anonymous',
     ];
+
+    protected function casts(): array
+    {
+        return ['is_anonymous' => 'boolean'];
+    }
 
     public function user(): BelongsTo
     {

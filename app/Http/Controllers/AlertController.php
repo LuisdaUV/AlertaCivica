@@ -31,6 +31,17 @@ class AlertController extends Controller
         return view('solicitudes.create', compact('categories'));
     }
 
+    public function show(Request $request, string $alert): View
+    {
+        $report = Alert::with(['category', 'evidences'])
+            ->where('user_id', $request->user()->id)
+            ->findOrFail($alert);
+
+        $page = max(1, $request->integer('page', 1));
+
+        return view('solicitudes.show', compact('report', 'page'));
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -40,6 +51,7 @@ class AlertController extends Controller
             'address' => ['required', 'string', 'max:500'],
             'latitude' => ['required', 'numeric', 'between:-90,90'],
             'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'is_anonymous' => ['sometimes', 'boolean'],
             'evidences' => ['nullable', 'array', 'max:8'],
             'evidences.*' => ['file', 'max:20480', 'mimes:jpg,jpeg,png,webp,mp4,mov,webm'],
         ], [
@@ -50,15 +62,17 @@ class AlertController extends Controller
             'address.required' => 'Indica la dirección del reporte.',
             'latitude.required' => 'Selecciona la ubicación en el mapa o usa tu GPS.',
             'longitude.required' => 'Selecciona la ubicación en el mapa o usa tu GPS.',
+            'is_anonymous.boolean' => 'La opción de reporte anónimo no es válida.',
             'evidences.max' => 'Puedes adjuntar máximo 8 archivos.',
             'evidences.*.max' => 'Cada archivo debe pesar máximo 20 MB.',
             'evidences.*.mimes' => 'Solo se permiten imágenes JPG, PNG, WEBP y videos MP4, MOV o WEBM.',
         ]);
 
+        $isAnonymous = (bool) ($validated['is_anonymous'] ?? false);
         $storedPaths = [];
 
         try {
-            DB::transaction(function () use ($request, $validated, &$storedPaths) {
+            DB::transaction(function () use ($request, $validated, $isAnonymous, &$storedPaths) {
                 $alert = Alert::create([
                     'user_id' => auth()->id(),
                     'category_id' => $validated['category_id'],
@@ -68,6 +82,7 @@ class AlertController extends Controller
                     'latitude' => $validated['latitude'],
                     'longitude' => $validated['longitude'],
                     'status' => 'pending',
+                    'is_anonymous' => $isAnonymous,
                 ]);
 
                 foreach ($request->file('evidences', []) as $file) {
@@ -93,6 +108,8 @@ class AlertController extends Controller
         }
 
         return redirect()->route('solicitudes.index')
-            ->with('success', 'Tu solicitud fue registrada correctamente.');
+            ->with('success', $isAnonymous
+                ? 'Tu reporte anónimo quedó registrado. Puedes consultarlo en Mis solicitudes.'
+                : 'Tu solicitud fue registrada correctamente.');
     }
 }
